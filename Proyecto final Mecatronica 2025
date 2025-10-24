@@ -1,0 +1,38 @@
+import random
+
+jugadas = ["piedra", "papel", "tijera"]
+
+
+while True: 
+
+    compu= random.choice(jugadas)
+    jugador= input("ingrese piedra, papel, tijera : ")
+    print(compu)
+
+
+    if compu == "piedra" and jugador == "papel": 
+        print("Felicidades Ganaste Jugador 1")
+
+    if compu == "piedra" and jugador == "tijera":
+        print("Perdista gana la compu")
+
+    if compu == "tijera" and jugador == "papel":
+        print("perdiste gana la compu")
+
+    if compu == "tijera" and jugador == "piedra":
+        print("Felicidades ganaste")
+
+    if compu == "papel" and jugador == "tijera":
+        print("Felicidades ganaste")
+
+    if compu == "papel" and jugador == "piedra":
+        print("Perdiste gana la compu")
+
+    if compu == "papel" and jugador == "papel":
+        print("empate")
+
+    if compu == "piedra" and jugador == "piedra":
+        print("empate")
+
+    if compu == "tijera" and jugador == "tijera":
+        print("empate")
