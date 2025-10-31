@@ -2,31 +2,45 @@ import random
 
 jugadas = ["piedra", "papel", "tijera"]
 
-
+vj1=0
+vcompu=0
+victoria = 3
+jugador1= input("ingrese nombre jugador 1 : ")
 while True: 
 
+    if vj1 >= victoria or vcompu >= victoria:
+        break
+
     compu= random.choice(jugadas)
-    jugador= input("ingrese piedra, papel, tijera : ")
+    jugador= input("ingrese piedra, papel, tijera : ").lower()
     print(compu)
 
+    if jugador not in jugadas:
+        print("no valido")
 
     if compu == "piedra" and jugador == "papel": 
-        print("Felicidades Ganaste Jugador 1")
+        print(f"Felicidades Ganaste {jugador1}")
+        vj1 += 1
 
     if compu == "piedra" and jugador == "tijera":
         print("Perdista gana la compu")
+        vcompu += 1
 
     if compu == "tijera" and jugador == "papel":
         print("perdiste gana la compu")
+        vcompu += 1
 
     if compu == "tijera" and jugador == "piedra":
-        print("Felicidades ganaste")
+         print(f"Felicidades Ganaste {jugador1}")
+         vj1 += 1
 
     if compu == "papel" and jugador == "tijera":
-        print("Felicidades ganaste")
+         print(f"Felicidades Ganaste {jugador1}")
+         vj1 += 1
 
     if compu == "papel" and jugador == "piedra":
         print("Perdiste gana la compu")
+        vcompu += 1
 
     if compu == "papel" and jugador == "papel":
         print("empate")
@@ -36,3 +50,11 @@ while True:
 
     if compu == "tijera" and jugador == "tijera":
         print("empate")
+    
+    print(f"Marcador {jugador1}:{vj1} - Compu : {vcompu}")
+
+if vj1 > vcompu:
+    print(f"Felicidades ganaste {jugador1}")
+else:
+    print("perdiste")
+    
